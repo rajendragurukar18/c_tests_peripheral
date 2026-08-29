@@ -1,0 +1,559 @@
+
+/home/sgeuser102/Desktop/pinaka_19aug/PINAKA/sim/../c_tests/bin/clk_rst_debug_low_ratio3.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00020117          	auipc	sp,0x20
+   4:	fec10113          	addi	sp,sp,-20 # 1ffec <_stack_top>
+   8:	00020537          	lui	a0,0x20
+   c:	ffc50513          	addi	a0,a0,-4 # 1fffc <_stack_top+0x10>
+  10:	00000593          	li	a1,0
+  14:	00b52023          	sw	a1,0(a0)
+  18:	4f4000ef          	jal	ra,50c <main>
+
+0000001c <mmio_write>:
+  1c:	fe010113          	addi	sp,sp,-32
+  20:	00812e23          	sw	s0,28(sp)
+  24:	02010413          	addi	s0,sp,32
+  28:	fea42623          	sw	a0,-20(s0)
+  2c:	feb42423          	sw	a1,-24(s0)
+  30:	fec42783          	lw	a5,-20(s0)
+  34:	fe842703          	lw	a4,-24(s0)
+  38:	00e7a023          	sw	a4,0(a5)
+  3c:	00000013          	nop
+  40:	01c12403          	lw	s0,28(sp)
+  44:	02010113          	addi	sp,sp,32
+  48:	00008067          	ret
+
+0000004c <mmio_read>:
+  4c:	fe010113          	addi	sp,sp,-32
+  50:	00812e23          	sw	s0,28(sp)
+  54:	02010413          	addi	s0,sp,32
+  58:	fea42623          	sw	a0,-20(s0)
+  5c:	fec42783          	lw	a5,-20(s0)
+  60:	0007a783          	lw	a5,0(a5)
+  64:	00078513          	mv	a0,a5
+  68:	01c12403          	lw	s0,28(sp)
+  6c:	02010113          	addi	sp,sp,32
+  70:	00008067          	ret
+
+00000074 <send_handshake_to_sv>:
+  74:	ff010113          	addi	sp,sp,-16
+  78:	00812623          	sw	s0,12(sp)
+  7c:	01010413          	addi	s0,sp,16
+  80:	000207b7          	lui	a5,0x20
+  84:	ffc78793          	addi	a5,a5,-4 # 1fffc <_stack_top+0x10>
+  88:	00c10737          	lui	a4,0xc10
+  8c:	fee70713          	addi	a4,a4,-18 # c0ffee <_stack_top+0xbf0002>
+  90:	00e7a023          	sw	a4,0(a5)
+  94:	00000013          	nop
+  98:	00c12403          	lw	s0,12(sp)
+  9c:	01010113          	addi	sp,sp,16
+  a0:	00008067          	ret
+
+000000a4 <wait_for_handshake_from_sv>:
+  a4:	fe010113          	addi	sp,sp,-32
+  a8:	00112e23          	sw	ra,28(sp)
+  ac:	00812c23          	sw	s0,24(sp)
+  b0:	02010413          	addi	s0,sp,32
+  b4:	000207b7          	lui	a5,0x20
+  b8:	ffc78793          	addi	a5,a5,-4 # 1fffc <_stack_top+0x10>
+  bc:	0007a783          	lw	a5,0(a5)
+  c0:	fef42623          	sw	a5,-20(s0)
+  c4:	fec42503          	lw	a0,-20(s0)
+  c8:	028000ef          	jal	ra,f0 <info_print>
+  cc:	fec42703          	lw	a4,-20(s0)
+  d0:	7ea00793          	li	a5,2026
+  d4:	fef710e3          	bne	a4,a5,b4 <wait_for_handshake_from_sv+0x10>
+  d8:	00000013          	nop
+  dc:	00078513          	mv	a0,a5
+  e0:	01c12083          	lw	ra,28(sp)
+  e4:	01812403          	lw	s0,24(sp)
+  e8:	02010113          	addi	sp,sp,32
+  ec:	00008067          	ret
+
+000000f0 <info_print>:
+  f0:	fe010113          	addi	sp,sp,-32
+  f4:	00812e23          	sw	s0,28(sp)
+  f8:	02010413          	addi	s0,sp,32
+  fc:	fea42623          	sw	a0,-20(s0)
+ 100:	000207b7          	lui	a5,0x20
+ 104:	ff478793          	addi	a5,a5,-12 # 1fff4 <_stack_top+0x8>
+ 108:	fec42703          	lw	a4,-20(s0)
+ 10c:	00e7a023          	sw	a4,0(a5)
+ 110:	00000013          	nop
+ 114:	01c12403          	lw	s0,28(sp)
+ 118:	02010113          	addi	sp,sp,32
+ 11c:	00008067          	ret
+
+00000120 <error_print>:
+ 120:	fe010113          	addi	sp,sp,-32
+ 124:	00812e23          	sw	s0,28(sp)
+ 128:	02010413          	addi	s0,sp,32
+ 12c:	fea42623          	sw	a0,-20(s0)
+ 130:	000207b7          	lui	a5,0x20
+ 134:	ff078793          	addi	a5,a5,-16 # 1fff0 <_stack_top+0x4>
+ 138:	fec42703          	lw	a4,-20(s0)
+ 13c:	00e7a023          	sw	a4,0(a5)
+ 140:	00000013          	nop
+ 144:	01c12403          	lw	s0,28(sp)
+ 148:	02010113          	addi	sp,sp,32
+ 14c:	00008067          	ret
+
+00000150 <uart_set_baud>:
+ 150:	fe010113          	addi	sp,sp,-32
+ 154:	00112e23          	sw	ra,28(sp)
+ 158:	00812c23          	sw	s0,24(sp)
+ 15c:	02010413          	addi	s0,sp,32
+ 160:	fea42623          	sw	a0,-20(s0)
+ 164:	08000593          	li	a1,128
+ 168:	000837b7          	lui	a5,0x83
+ 16c:	00c78513          	addi	a0,a5,12 # 8300c <_stack_top+0x63020>
+ 170:	eadff0ef          	jal	ra,1c <mmio_write>
+ 174:	fec42783          	lw	a5,-20(s0)
+ 178:	0ff7f793          	zext.b	a5,a5
+ 17c:	00078593          	mv	a1,a5
+ 180:	000837b7          	lui	a5,0x83
+ 184:	02078513          	addi	a0,a5,32 # 83020 <_stack_top+0x63034>
+ 188:	e95ff0ef          	jal	ra,1c <mmio_write>
+ 18c:	fec42783          	lw	a5,-20(s0)
+ 190:	0087d793          	srli	a5,a5,0x8
+ 194:	0ff7f793          	zext.b	a5,a5
+ 198:	00078593          	mv	a1,a5
+ 19c:	000837b7          	lui	a5,0x83
+ 1a0:	02478513          	addi	a0,a5,36 # 83024 <_stack_top+0x63038>
+ 1a4:	e79ff0ef          	jal	ra,1c <mmio_write>
+ 1a8:	00000013          	nop
+ 1ac:	01c12083          	lw	ra,28(sp)
+ 1b0:	01812403          	lw	s0,24(sp)
+ 1b4:	02010113          	addi	sp,sp,32
+ 1b8:	00008067          	ret
+
+000001bc <uart_init>:
+ 1bc:	fe010113          	addi	sp,sp,-32
+ 1c0:	00112e23          	sw	ra,28(sp)
+ 1c4:	00812c23          	sw	s0,24(sp)
+ 1c8:	02010413          	addi	s0,sp,32
+ 1cc:	fea42623          	sw	a0,-20(s0)
+ 1d0:	feb42423          	sw	a1,-24(s0)
+ 1d4:	fec42223          	sw	a2,-28(s0)
+ 1d8:	fed42023          	sw	a3,-32(s0)
+ 1dc:	fec42503          	lw	a0,-20(s0)
+ 1e0:	f71ff0ef          	jal	ra,150 <uart_set_baud>
+ 1e4:	fe842583          	lw	a1,-24(s0)
+ 1e8:	000837b7          	lui	a5,0x83
+ 1ec:	00c78513          	addi	a0,a5,12 # 8300c <_stack_top+0x63020>
+ 1f0:	e2dff0ef          	jal	ra,1c <mmio_write>
+ 1f4:	fe442583          	lw	a1,-28(s0)
+ 1f8:	000837b7          	lui	a5,0x83
+ 1fc:	00878513          	addi	a0,a5,8 # 83008 <_stack_top+0x6301c>
+ 200:	e1dff0ef          	jal	ra,1c <mmio_write>
+ 204:	fe042583          	lw	a1,-32(s0)
+ 208:	000837b7          	lui	a5,0x83
+ 20c:	03478513          	addi	a0,a5,52 # 83034 <_stack_top+0x63048>
+ 210:	e0dff0ef          	jal	ra,1c <mmio_write>
+ 214:	00000013          	nop
+ 218:	01c12083          	lw	ra,28(sp)
+ 21c:	01812403          	lw	s0,24(sp)
+ 220:	02010113          	addi	sp,sp,32
+ 224:	00008067          	ret
+
+00000228 <uart_init_default>:
+ 228:	ff010113          	addi	sp,sp,-16
+ 22c:	00112623          	sw	ra,12(sp)
+ 230:	00812423          	sw	s0,8(sp)
+ 234:	01010413          	addi	s0,sp,16
+ 238:	00000693          	li	a3,0
+ 23c:	00100613          	li	a2,1
+ 240:	01b00593          	li	a1,27
+ 244:	01b00513          	li	a0,27
+ 248:	f75ff0ef          	jal	ra,1bc <uart_init>
+ 24c:	00000013          	nop
+ 250:	00c12083          	lw	ra,12(sp)
+ 254:	00812403          	lw	s0,8(sp)
+ 258:	01010113          	addi	sp,sp,16
+ 25c:	00008067          	ret
+
+00000260 <uart_read_lsr>:
+ 260:	ff010113          	addi	sp,sp,-16
+ 264:	00112623          	sw	ra,12(sp)
+ 268:	00812423          	sw	s0,8(sp)
+ 26c:	01010413          	addi	s0,sp,16
+ 270:	000837b7          	lui	a5,0x83
+ 274:	01478513          	addi	a0,a5,20 # 83014 <_stack_top+0x63028>
+ 278:	dd5ff0ef          	jal	ra,4c <mmio_read>
+ 27c:	00050793          	mv	a5,a0
+ 280:	00078513          	mv	a0,a5
+ 284:	00c12083          	lw	ra,12(sp)
+ 288:	00812403          	lw	s0,8(sp)
+ 28c:	01010113          	addi	sp,sp,16
+ 290:	00008067          	ret
+
+00000294 <uart_read_lcr>:
+ 294:	ff010113          	addi	sp,sp,-16
+ 298:	00112623          	sw	ra,12(sp)
+ 29c:	00812423          	sw	s0,8(sp)
+ 2a0:	01010413          	addi	s0,sp,16
+ 2a4:	000837b7          	lui	a5,0x83
+ 2a8:	00c78513          	addi	a0,a5,12 # 8300c <_stack_top+0x63020>
+ 2ac:	da1ff0ef          	jal	ra,4c <mmio_read>
+ 2b0:	00050793          	mv	a5,a0
+ 2b4:	00078513          	mv	a0,a5
+ 2b8:	00c12083          	lw	ra,12(sp)
+ 2bc:	00812403          	lw	s0,8(sp)
+ 2c0:	01010113          	addi	sp,sp,16
+ 2c4:	00008067          	ret
+
+000002c8 <uart_read_mdr>:
+ 2c8:	ff010113          	addi	sp,sp,-16
+ 2cc:	00112623          	sw	ra,12(sp)
+ 2d0:	00812423          	sw	s0,8(sp)
+ 2d4:	01010413          	addi	s0,sp,16
+ 2d8:	000837b7          	lui	a5,0x83
+ 2dc:	03478513          	addi	a0,a5,52 # 83034 <_stack_top+0x63048>
+ 2e0:	d6dff0ef          	jal	ra,4c <mmio_read>
+ 2e4:	00050793          	mv	a5,a0
+ 2e8:	00078513          	mv	a0,a5
+ 2ec:	00c12083          	lw	ra,12(sp)
+ 2f0:	00812403          	lw	s0,8(sp)
+ 2f4:	01010113          	addi	sp,sp,16
+ 2f8:	00008067          	ret
+
+000002fc <uart_read_fcr>:
+ 2fc:	ff010113          	addi	sp,sp,-16
+ 300:	00112623          	sw	ra,12(sp)
+ 304:	00812423          	sw	s0,8(sp)
+ 308:	01010413          	addi	s0,sp,16
+ 30c:	000837b7          	lui	a5,0x83
+ 310:	00878513          	addi	a0,a5,8 # 83008 <_stack_top+0x6301c>
+ 314:	d39ff0ef          	jal	ra,4c <mmio_read>
+ 318:	00050793          	mv	a5,a0
+ 31c:	00078513          	mv	a0,a5
+ 320:	00c12083          	lw	ra,12(sp)
+ 324:	00812403          	lw	s0,8(sp)
+ 328:	01010113          	addi	sp,sp,16
+ 32c:	00008067          	ret
+
+00000330 <uart_read_dll>:
+ 330:	ff010113          	addi	sp,sp,-16
+ 334:	00112623          	sw	ra,12(sp)
+ 338:	00812423          	sw	s0,8(sp)
+ 33c:	01010413          	addi	s0,sp,16
+ 340:	000837b7          	lui	a5,0x83
+ 344:	02078513          	addi	a0,a5,32 # 83020 <_stack_top+0x63034>
+ 348:	d05ff0ef          	jal	ra,4c <mmio_read>
+ 34c:	00050793          	mv	a5,a0
+ 350:	00078513          	mv	a0,a5
+ 354:	00c12083          	lw	ra,12(sp)
+ 358:	00812403          	lw	s0,8(sp)
+ 35c:	01010113          	addi	sp,sp,16
+ 360:	00008067          	ret
+
+00000364 <uart_read_dlh>:
+ 364:	ff010113          	addi	sp,sp,-16
+ 368:	00112623          	sw	ra,12(sp)
+ 36c:	00812423          	sw	s0,8(sp)
+ 370:	01010413          	addi	s0,sp,16
+ 374:	000837b7          	lui	a5,0x83
+ 378:	02478513          	addi	a0,a5,36 # 83024 <_stack_top+0x63038>
+ 37c:	cd1ff0ef          	jal	ra,4c <mmio_read>
+ 380:	00050793          	mv	a5,a0
+ 384:	00078513          	mv	a0,a5
+ 388:	00c12083          	lw	ra,12(sp)
+ 38c:	00812403          	lw	s0,8(sp)
+ 390:	01010113          	addi	sp,sp,16
+ 394:	00008067          	ret
+
+00000398 <uart_wait_tx_not_full>:
+ 398:	ff010113          	addi	sp,sp,-16
+ 39c:	00112623          	sw	ra,12(sp)
+ 3a0:	00812423          	sw	s0,8(sp)
+ 3a4:	01010413          	addi	s0,sp,16
+ 3a8:	00000013          	nop
+ 3ac:	eb5ff0ef          	jal	ra,260 <uart_read_lsr>
+ 3b0:	00050793          	mv	a5,a0
+ 3b4:	1007f793          	andi	a5,a5,256
+ 3b8:	fe078ae3          	beqz	a5,3ac <uart_wait_tx_not_full+0x14>
+ 3bc:	00000013          	nop
+ 3c0:	00000013          	nop
+ 3c4:	00c12083          	lw	ra,12(sp)
+ 3c8:	00812403          	lw	s0,8(sp)
+ 3cc:	01010113          	addi	sp,sp,16
+ 3d0:	00008067          	ret
+
+000003d4 <uart_wait_thre>:
+ 3d4:	ff010113          	addi	sp,sp,-16
+ 3d8:	00112623          	sw	ra,12(sp)
+ 3dc:	00812423          	sw	s0,8(sp)
+ 3e0:	01010413          	addi	s0,sp,16
+ 3e4:	00000013          	nop
+ 3e8:	e79ff0ef          	jal	ra,260 <uart_read_lsr>
+ 3ec:	00050793          	mv	a5,a0
+ 3f0:	0207f793          	andi	a5,a5,32
+ 3f4:	fe078ae3          	beqz	a5,3e8 <uart_wait_thre+0x14>
+ 3f8:	00000013          	nop
+ 3fc:	00000013          	nop
+ 400:	00c12083          	lw	ra,12(sp)
+ 404:	00812403          	lw	s0,8(sp)
+ 408:	01010113          	addi	sp,sp,16
+ 40c:	00008067          	ret
+
+00000410 <uart_wait_temt>:
+ 410:	ff010113          	addi	sp,sp,-16
+ 414:	00112623          	sw	ra,12(sp)
+ 418:	00812423          	sw	s0,8(sp)
+ 41c:	01010413          	addi	s0,sp,16
+ 420:	00000013          	nop
+ 424:	e3dff0ef          	jal	ra,260 <uart_read_lsr>
+ 428:	00050793          	mv	a5,a0
+ 42c:	0407f793          	andi	a5,a5,64
+ 430:	fe078ae3          	beqz	a5,424 <uart_wait_temt+0x14>
+ 434:	00000013          	nop
+ 438:	00000013          	nop
+ 43c:	00c12083          	lw	ra,12(sp)
+ 440:	00812403          	lw	s0,8(sp)
+ 444:	01010113          	addi	sp,sp,16
+ 448:	00008067          	ret
+
+0000044c <uart_wait_dr>:
+ 44c:	ff010113          	addi	sp,sp,-16
+ 450:	00112623          	sw	ra,12(sp)
+ 454:	00812423          	sw	s0,8(sp)
+ 458:	01010413          	addi	s0,sp,16
+ 45c:	00000013          	nop
+ 460:	e01ff0ef          	jal	ra,260 <uart_read_lsr>
+ 464:	00050793          	mv	a5,a0
+ 468:	0017f793          	andi	a5,a5,1
+ 46c:	fe078ae3          	beqz	a5,460 <uart_wait_dr+0x14>
+ 470:	00000013          	nop
+ 474:	00000013          	nop
+ 478:	00c12083          	lw	ra,12(sp)
+ 47c:	00812403          	lw	s0,8(sp)
+ 480:	01010113          	addi	sp,sp,16
+ 484:	00008067          	ret
+
+00000488 <uart_tx_byte>:
+ 488:	fe010113          	addi	sp,sp,-32
+ 48c:	00112e23          	sw	ra,28(sp)
+ 490:	00812c23          	sw	s0,24(sp)
+ 494:	02010413          	addi	s0,sp,32
+ 498:	00050793          	mv	a5,a0
+ 49c:	fef407a3          	sb	a5,-17(s0)
+ 4a0:	ef9ff0ef          	jal	ra,398 <uart_wait_tx_not_full>
+ 4a4:	fef44783          	lbu	a5,-17(s0)
+ 4a8:	00078513          	mv	a0,a5
+ 4ac:	c45ff0ef          	jal	ra,f0 <info_print>
+ 4b0:	fef44783          	lbu	a5,-17(s0)
+ 4b4:	00078593          	mv	a1,a5
+ 4b8:	00083537          	lui	a0,0x83
+ 4bc:	b61ff0ef          	jal	ra,1c <mmio_write>
+ 4c0:	00000013          	nop
+ 4c4:	01c12083          	lw	ra,28(sp)
+ 4c8:	01812403          	lw	s0,24(sp)
+ 4cc:	02010113          	addi	sp,sp,32
+ 4d0:	00008067          	ret
+
+000004d4 <uart_rx_byte>:
+ 4d4:	ff010113          	addi	sp,sp,-16
+ 4d8:	00112623          	sw	ra,12(sp)
+ 4dc:	00812423          	sw	s0,8(sp)
+ 4e0:	01010413          	addi	s0,sp,16
+ 4e4:	f69ff0ef          	jal	ra,44c <uart_wait_dr>
+ 4e8:	00083537          	lui	a0,0x83
+ 4ec:	b61ff0ef          	jal	ra,4c <mmio_read>
+ 4f0:	00050793          	mv	a5,a0
+ 4f4:	0ff7f793          	zext.b	a5,a5
+ 4f8:	00078513          	mv	a0,a5
+ 4fc:	00c12083          	lw	ra,12(sp)
+ 500:	00812403          	lw	s0,8(sp)
+ 504:	01010113          	addi	sp,sp,16
+ 508:	00008067          	ret
+
+0000050c <main>:
+ 50c:	fe010113          	addi	sp,sp,-32
+ 510:	00112e23          	sw	ra,28(sp)
+ 514:	00812c23          	sw	s0,24(sp)
+ 518:	02010413          	addi	s0,sp,32
+ 51c:	fe042623          	sw	zero,-20(s0)
+ 520:	00000513          	li	a0,0
+ 524:	bcdff0ef          	jal	ra,f0 <info_print>
+ 528:	00c0006f          	j	534 <main+0x28>
+ 52c:	b79ff0ef          	jal	ra,a4 <wait_for_handshake_from_sv>
+ 530:	fea42623          	sw	a0,-20(s0)
+ 534:	fec42783          	lw	a5,-20(s0)
+ 538:	fe078ae3          	beqz	a5,52c <main+0x20>
+ 53c:	0001b7b7          	lui	a5,0x1b
+ 540:	20778513          	addi	a0,a5,519 # 1b207 <irq8_handler+0xd207>
+ 544:	badff0ef          	jal	ra,f0 <info_print>
+ 548:	800007b7          	lui	a5,0x80000
+ 54c:	00378593          	addi	a1,a5,3 # 80000003 <_stack_top+0x7ffe0017>
+ 550:	00081537          	lui	a0,0x81
+ 554:	ac9ff0ef          	jal	ra,1c <mmio_write>
+ 558:	00081537          	lui	a0,0x81
+ 55c:	b95ff0ef          	jal	ra,f0 <info_print>
+ 560:	800007b7          	lui	a5,0x80000
+ 564:	00378513          	addi	a0,a5,3 # 80000003 <_stack_top+0x7ffe0017>
+ 568:	b89ff0ef          	jal	ra,f0 <info_print>
+ 56c:	00081537          	lui	a0,0x81
+ 570:	addff0ef          	jal	ra,4c <mmio_read>
+ 574:	fea42423          	sw	a0,-24(s0)
+ 578:	000817b7          	lui	a5,0x81
+ 57c:	00c78513          	addi	a0,a5,12 # 8100c <_stack_top+0x61020>
+ 580:	acdff0ef          	jal	ra,4c <mmio_read>
+ 584:	fea42223          	sw	a0,-28(s0)
+ 588:	fe842503          	lw	a0,-24(s0)
+ 58c:	b65ff0ef          	jal	ra,f0 <info_print>
+ 590:	fe442503          	lw	a0,-28(s0)
+ 594:	b5dff0ef          	jal	ra,f0 <info_print>
+ 598:	00100513          	li	a0,1
+ 59c:	b55ff0ef          	jal	ra,f0 <info_print>
+ 5a0:	ad5ff0ef          	jal	ra,74 <send_handshake_to_sv>
+ 5a4:	00000793          	li	a5,0
+ 5a8:	00078513          	mv	a0,a5
+ 5ac:	01c12083          	lw	ra,28(sp)
+ 5b0:	01812403          	lw	s0,24(sp)
+ 5b4:	02010113          	addi	sp,sp,32
+ 5b8:	00008067          	ret
+
+Disassembly of section .irq0_handler:
+
+0000c000 <irq0_handler>:
+    c000:	fb010113          	addi	sp,sp,-80
+    c004:	04112623          	sw	ra,76(sp)
+    c008:	04512423          	sw	t0,72(sp)
+    c00c:	04612223          	sw	t1,68(sp)
+    c010:	04712023          	sw	t2,64(sp)
+    c014:	02812e23          	sw	s0,60(sp)
+    c018:	02a12c23          	sw	a0,56(sp)
+    c01c:	02b12a23          	sw	a1,52(sp)
+    c020:	02c12823          	sw	a2,48(sp)
+    c024:	02d12623          	sw	a3,44(sp)
+    c028:	02e12423          	sw	a4,40(sp)
+    c02c:	02f12223          	sw	a5,36(sp)
+    c030:	03012023          	sw	a6,32(sp)
+    c034:	01112e23          	sw	a7,28(sp)
+    c038:	01c12c23          	sw	t3,24(sp)
+    c03c:	01d12a23          	sw	t4,20(sp)
+    c040:	01e12823          	sw	t5,16(sp)
+    c044:	01f12623          	sw	t6,12(sp)
+    c048:	05010413          	addi	s0,sp,80
+    c04c:	0000a537          	lui	a0,0xa
+    c050:	8a0f40ef          	jal	ra,f0 <info_print>
+    c054:	00000013          	nop
+    c058:	04c12083          	lw	ra,76(sp)
+    c05c:	04812283          	lw	t0,72(sp)
+    c060:	04412303          	lw	t1,68(sp)
+    c064:	04012383          	lw	t2,64(sp)
+    c068:	03c12403          	lw	s0,60(sp)
+    c06c:	03812503          	lw	a0,56(sp)
+    c070:	03412583          	lw	a1,52(sp)
+    c074:	03012603          	lw	a2,48(sp)
+    c078:	02c12683          	lw	a3,44(sp)
+    c07c:	02812703          	lw	a4,40(sp)
+    c080:	02412783          	lw	a5,36(sp)
+    c084:	02012803          	lw	a6,32(sp)
+    c088:	01c12883          	lw	a7,28(sp)
+    c08c:	01812e03          	lw	t3,24(sp)
+    c090:	01412e83          	lw	t4,20(sp)
+    c094:	01012f03          	lw	t5,16(sp)
+    c098:	00c12f83          	lw	t6,12(sp)
+    c09c:	05010113          	addi	sp,sp,80
+    c0a0:	30200073          	mret
+
+Disassembly of section .irq1_handler:
+
+0000c400 <irq1_handler>:
+    c400:	ff010113          	addi	sp,sp,-16
+    c404:	00812623          	sw	s0,12(sp)
+    c408:	01010413          	addi	s0,sp,16
+    c40c:	00008067          	ret
+    c410:	00000013          	nop
+    c414:	00c12403          	lw	s0,12(sp)
+    c418:	01010113          	addi	sp,sp,16
+    c41c:	30200073          	mret
+
+Disassembly of section .irq2_handler:
+
+0000c800 <irq2_handler>:
+    c800:	ff010113          	addi	sp,sp,-16
+    c804:	00812623          	sw	s0,12(sp)
+    c808:	01010413          	addi	s0,sp,16
+    c80c:	00008067          	ret
+    c810:	00000013          	nop
+    c814:	00c12403          	lw	s0,12(sp)
+    c818:	01010113          	addi	sp,sp,16
+    c81c:	30200073          	mret
+
+Disassembly of section .irq3_handler:
+
+0000cc00 <irq3_handler>:
+    cc00:	ff010113          	addi	sp,sp,-16
+    cc04:	00812623          	sw	s0,12(sp)
+    cc08:	01010413          	addi	s0,sp,16
+    cc0c:	00008067          	ret
+    cc10:	00000013          	nop
+    cc14:	00c12403          	lw	s0,12(sp)
+    cc18:	01010113          	addi	sp,sp,16
+    cc1c:	30200073          	mret
+
+Disassembly of section .irq4_handler:
+
+0000d000 <irq4_handler>:
+    d000:	ff010113          	addi	sp,sp,-16
+    d004:	00812623          	sw	s0,12(sp)
+    d008:	01010413          	addi	s0,sp,16
+    d00c:	00008067          	ret
+    d010:	00000013          	nop
+    d014:	00c12403          	lw	s0,12(sp)
+    d018:	01010113          	addi	sp,sp,16
+    d01c:	30200073          	mret
+
+Disassembly of section .irq5_handler:
+
+0000d400 <irq5_handler>:
+    d400:	ff010113          	addi	sp,sp,-16
+    d404:	00812623          	sw	s0,12(sp)
+    d408:	01010413          	addi	s0,sp,16
+    d40c:	00008067          	ret
+    d410:	00000013          	nop
+    d414:	00c12403          	lw	s0,12(sp)
+    d418:	01010113          	addi	sp,sp,16
+    d41c:	30200073          	mret
+
+Disassembly of section .irq6_handler:
+
+0000d800 <irq6_handler>:
+    d800:	ff010113          	addi	sp,sp,-16
+    d804:	00812623          	sw	s0,12(sp)
+    d808:	01010413          	addi	s0,sp,16
+    d80c:	00008067          	ret
+    d810:	00000013          	nop
+    d814:	00c12403          	lw	s0,12(sp)
+    d818:	01010113          	addi	sp,sp,16
+    d81c:	30200073          	mret
+
+Disassembly of section .irq7_handler:
+
+0000dc00 <irq7_handler>:
+    dc00:	ff010113          	addi	sp,sp,-16
+    dc04:	00812623          	sw	s0,12(sp)
+    dc08:	01010413          	addi	s0,sp,16
+    dc0c:	00008067          	ret
+    dc10:	00000013          	nop
+    dc14:	00c12403          	lw	s0,12(sp)
+    dc18:	01010113          	addi	sp,sp,16
+    dc1c:	30200073          	mret
+
+Disassembly of section .irq8_handler:
+
+0000e000 <irq8_handler>:
+    e000:	ff010113          	addi	sp,sp,-16
+    e004:	00812623          	sw	s0,12(sp)
+    e008:	01010413          	addi	s0,sp,16
+    e00c:	00008067          	ret
+    e010:	00000013          	nop
+    e014:	00c12403          	lw	s0,12(sp)
+    e018:	01010113          	addi	sp,sp,16
+    e01c:	30200073          	mret
